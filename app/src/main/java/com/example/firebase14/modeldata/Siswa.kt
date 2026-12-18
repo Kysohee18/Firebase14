@@ -16,6 +16,9 @@ data class DetailSiswa(
 
 fun DetailSiswa.toDataSiswa(): Siswa = Siswa(id, nama, alamat, telpon)
 
+fun DetailSiswa.isValid(): Boolean =
+    nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+
 fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, nama, alamat, telpon)
 
 data class UIStateSiswa(
