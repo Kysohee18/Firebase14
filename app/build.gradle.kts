@@ -55,7 +55,6 @@ dependencies {
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
-    implementation(libs.firebase.analytics)
     implementation(libs.coroutines.play.services)
 //navigasi
     implementation(libs.navigation.compose)
