@@ -1,3 +1,26 @@
 <resources>
-    <string name="app_name">Firebase14</string>
+    <string name="app_name">Data Firebase</string>
+    <string name="entry_siswa">Tambah Siswa</string>
+    <string name="back">Kembali</string>
+    <string name="nama">Nama siswa</string>
+    <string name="alamat">Alamat siswa</string>
+    <string name="telpon">Telepon siswa</string>
+    <string name="required_field">Semua kolom wajib diisi.</string>
+    <string name="btn_submit">Simpan</string>
+    <string name="delete">Hapus</string>
+    <string name="update">Edit</string>
+    <string name="detail_siswa">Detail Siswa</string>
+    <string name="edit_siswa">Edit Siswa</string>
+    <string name="no">Batal</string>
+    <string name="retry">Coba lagi</string>
+    <string name="gagal">Gagal memuat data siswa.</string>
+    <string name="gagal_simpan">Data siswa gagal disimpan. Coba lagi.</string>
+    <string name="gagal_hapus">Data siswa gagal dihapus. Coba lagi.</string>
+    <string name="loading">Memuat data siswa…</string>
+    <string name="menyimpan">Menyimpan…</string>
+    <string name="menghapus">Menghapus…</string>
+    <string name="attention">Hapus siswa?</string>
+    <string name="tanya">Data %1$s akan dihapus.</string>
+    <string name="deskripsi_no_item">Belum ada data siswa. Ketuk + untuk menambah data.</string>
+    <string name="siswa_tidak_ditemukan">Data siswa tidak ditemukan.</string>
 </resources>
