@@ -1,0 +1,12 @@
+package com.example.firebase14.view.route
+
+import com.example.firebase14.R
+
+object DestinasiEdit : DestinasiNavigasi {
+    override val route = "item_edit"
+    override val titleRes = R.string.edit_siswa
+    const val itemIdArg = "idSiswa"
+    val routeWithArgs = "$route/{$itemIdArg}"
+
+    fun buatRute(id: Long) = "$route/$id"
+}
