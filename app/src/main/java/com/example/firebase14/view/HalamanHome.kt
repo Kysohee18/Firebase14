@@ -4,9 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -18,9 +21,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -34,21 +41,28 @@ import com.example.firebase14.viewmodel.HomeViewModel
 import com.example.firebase14.viewmodel.PenyediaViewModel
 import com.example.firebase14.viewmodel.StatusUiSiswa
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
     navigateToItemDetail: (Long) -> Unit,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     LifecycleResumeEffect(viewModel) {
         viewModel.loadSiswa()
         onPauseOrDispose { }
     }
 
     Scaffold(
-        topBar = { SiswaTopAppBar(stringResource(DestinasiHome.titleRes)) },
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = { SiswaTopAppBarDenganScroll(stringResource(DestinasiHome.titleRes), scrollBehavior = scrollBehavior) },
         floatingActionButton = {
-            FloatingActionButton(onClick = navigateToItemEntry) {
+            FloatingActionButton(
+                onClick = navigateToItemEntry,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.padding(dimensionResource(R.dimen.padding_large))
+            ) {
                 Icon(painterResource(R.drawable.ic_tambah), stringResource(R.string.entry_siswa))
             }
         }
@@ -75,9 +89,13 @@ fun HomeScreen(
                                 Modifier.padding(dimensionResource(R.dimen.padding_large)),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(siswa.nama, style = MaterialTheme.typography.titleLarge)
-                                Text(siswa.alamat)
-                                Text(siswa.telpon)
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(siswa.nama, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                                    Spacer(Modifier.width(8.dp))
+                                    Icon(painterResource(R.drawable.ic_telepon), contentDescription = null)
+                                    Text(siswa.telpon, style = MaterialTheme.typography.titleMedium)
+                                }
+                                Text(siswa.alamat, style = MaterialTheme.typography.titleMedium)
                             }
                         }
                     }

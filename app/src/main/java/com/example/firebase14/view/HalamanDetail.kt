@@ -67,9 +67,9 @@ fun DetailSiswaScreen(
                         .padding(dimensionResource(R.dimen.padding_large)),
                     verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
                 ) {
-                    InfoSiswa(R.string.nama, siswa.nama)
-                    InfoSiswa(R.string.alamat, siswa.alamat)
-                    InfoSiswa(R.string.telpon, siswa.telpon)
+                    InfoSiswa(R.string.nama1, siswa.nama)
+                    InfoSiswa(R.string.alamat1, siswa.alamat)
+                    InfoSiswa(R.string.telpon1, siswa.telpon)
                     Button(
                         onClick = { navigateToEdit(siswa.id) },
                         enabled = !sibuk,
@@ -91,12 +91,12 @@ fun DetailSiswaScreen(
                     AlertDialog(
                         onDismissRequest = { konfirmasi = false },
                         title = { Text(stringResource(R.string.attention)) },
-                        text = { Text(stringResource(R.string.tanya, siswa.nama)) },
+                        text = { Text(stringResource(R.string.tanya)) },
                         confirmButton = {
                             TextButton(onClick = {
                                 konfirmasi = false
                                 viewModel.hapusSiswa()
-                            }) { Text(stringResource(R.string.delete)) }
+                            }) { Text(stringResource(R.string.yes)) }
                         },
                         dismissButton = {
                             TextButton(onClick = { konfirmasi = false }) {

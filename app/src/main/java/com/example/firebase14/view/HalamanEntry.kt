@@ -14,9 +14,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -29,27 +33,38 @@ import com.example.firebase14.viewmodel.EntryViewModel
 import com.example.firebase14.viewmodel.PenyediaViewModel
 import com.example.firebase14.viewmodel.StatusSimpan
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EntrySiswaScreen(
     navigateBack: () -> Unit,
     viewModel: EntryViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val status = viewModel.statusSimpan
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     BackHandler(enabled = status == StatusSimpan.Menyimpan) { }
     LaunchedEffect(status) {
         if (status == StatusSimpan.Berhasil) navigateBack()
     }
 
-    Scaffold(topBar = {
-        SiswaTopAppBar(stringResource(DestinasiEntry.titleRes), navigateBack, status != StatusSimpan.Menyimpan)
+    Scaffold(modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection), topBar = {
+        SiswaTopAppBarDenganScroll(stringResource(DestinasiEntry.titleRes), navigateBack, status != StatusSimpan.Menyimpan, scrollBehavior)
     }) { padding ->
-        FormSiswa(
-            viewModel.uiStateSiswa,
-            status,
-            viewModel::updateUiState,
-            viewModel::addSiswa,
-            Modifier.padding(padding)
-        )
+        val enabled = status == StatusSimpan.Siap || status == StatusSimpan.Gagal
+        Column(
+            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_large))
+        ) {
+            FormSiswa(viewModel.uiStateSiswa, status, viewModel::updateUiState, Modifier.fillMaxWidth())
+            Button(
+                onClick = viewModel::addSiswa,
+                enabled = enabled && viewModel.uiStateSiswa.isEntryValid,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.small
+            ) {
+                val label = if (status == StatusSimpan.Menyimpan) R.string.menyimpan else R.string.btn_submit
+                Text(stringResource(label))
+            }
+        }
     }
 }
 
@@ -58,22 +73,19 @@ internal fun FormSiswa(
     uiState: UIStateSiswa,
     status: StatusSimpan,
     onValueChange: (DetailSiswa) -> Unit,
-    onSave: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val detail = uiState.detailSiswa
     val enabled = status == StatusSimpan.Siap || status == StatusSimpan.Gagal
-    val fieldModifier = Modifier.fillMaxWidth()
     Column(
-        modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState())
-            .padding(dimensionResource(R.dimen.padding_medium)),
+        modifier.fillMaxWidth().padding(dimensionResource(R.dimen.padding_medium)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
     ) {
         OutlinedTextField(
             value = detail.nama,
             onValueChange = { onValueChange(detail.copy(nama = it)) },
             label = { Text(stringResource(R.string.nama)) },
-            modifier = fieldModifier,
+            modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
@@ -81,7 +93,7 @@ internal fun FormSiswa(
             value = detail.alamat,
             onValueChange = { onValueChange(detail.copy(alamat = it)) },
             label = { Text(stringResource(R.string.alamat)) },
-            modifier = fieldModifier,
+            modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
@@ -89,18 +101,24 @@ internal fun FormSiswa(
             value = detail.telpon,
             onValueChange = { onValueChange(detail.copy(telpon = it)) },
             label = { Text(stringResource(R.string.telpon)) },
-            modifier = fieldModifier,
+            modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
-        Text(stringResource(R.string.required_field), style = MaterialTheme.typography.bodySmall)
+        if (enabled) {
+            Text(
+                stringResource(R.string.required_field),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_medium))
+            )
+        }
+        HorizontalDivider(
+            thickness = dimensionResource(R.dimen.padding_small),
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium))
+        )
         if (status == StatusSimpan.Gagal) {
             Text(stringResource(R.string.gagal_simpan), color = MaterialTheme.colorScheme.error)
-        }
-        Button(onClick = onSave, enabled = enabled && uiState.isEntryValid, modifier = fieldModifier) {
-            val label = if (status == StatusSimpan.Menyimpan) R.string.menyimpan else R.string.btn_submit
-            Text(stringResource(label))
         }
     }
 }

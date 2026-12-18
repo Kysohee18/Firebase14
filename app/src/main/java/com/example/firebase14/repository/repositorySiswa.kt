@@ -21,8 +21,15 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         collection.get().await().documents.map { it.toSiswa() }.sortedBy { it.nama.lowercase() }
 
     override suspend fun postDataSiswa(siswa: Siswa) {
+        val document = if (siswa.id == 0L) collection.document() else collection.document(siswa.id.toString())
         val id = siswa.id.takeIf { it != 0L } ?: Random.nextLong(1, Long.MAX_VALUE)
-        collection.document(id.toString()).set(siswa.copy(id = id)).await()
+        val data = mapOf(
+            "id" to id,
+            "nama" to siswa.nama,
+            "alamat" to siswa.alamat,
+            "telpon" to siswa.telpon
+        )
+        document.set(data).await()
     }
 
     override suspend fun getSatuSiswa(id: Long): Siswa? = cariDokumen(id)?.toSiswa()
