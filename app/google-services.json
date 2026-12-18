@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "130927032096",
+    "project_id": "pertemuanempatbelas-e282c",
+    "storage_bucket": "pertemuanempatbelas-e282c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:130927032096:android:221fecce56d11b440c4945",
+        "android_client_info": {
+          "package_name": "com.example.firebase14"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-k7D9yV-aYJJJWcFRm8_0FBUUJIdXFNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
