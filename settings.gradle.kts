@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Firebase14"
+rootProject.name = "QuestFirebase_0046"
 include(":app")
